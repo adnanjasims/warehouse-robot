@@ -1,0 +1,12 @@
+build
+.git
+.github
+.venv
+venv
+__pycache__
+*.onnx
+*.pt
+logs
+.idea
+.vscode
+cmake-build-*

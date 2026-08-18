@@ -1,0 +1,11 @@
+numpy>=1.26
+pygame-ce>=2.5.0
+#pygame has no Python 3.14 wheel on macOS; pygame-ce is a drop-in (`import pygame`).
+
+#Optional later (ML / OpenCV). Torch may not have a 3.14 wheel yet.
+# opencv-python>=4.8
+# gymnasium>=0.29
+# torch>=2.2
+# onnx>=1.15
+# onnxruntime>=1.17
+# matplotlib>=3.8

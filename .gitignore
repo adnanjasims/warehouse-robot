@@ -1,0 +1,43 @@
+# Build
+build/
+cmake-build-*/
+out/
+install/
+*.a
+*.so
+*.dylib
+*.o
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+compile_commands.json
+.cache/
+.clangd/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+.mypy_cache/
+
+# Models (keep trained RL weights; ignore large exports)
+models/*.onnx
+models/*.pt
+logs/
+*.log
+
+# Coverage / sanitizers
+coverage/
+*.gcda
+*.gcno
+default.profraw
+
+# CTest
+Testing/
