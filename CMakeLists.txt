@@ -19,6 +19,7 @@ endif()
 option(AMR_BUILD_TESTS "Build GoogleTest unit tests" ON)
 option(AMR_BUILD_DEMO "Build the amr_engine demo binary" ON)
 option(AMR_ENABLE_SANITIZERS "Enable ASan/UBSan in Debug builds" OFF)
+option(AMR_ENABLE_MPI "Build distributed MPI Monte Carlo fleet sweep if MPI is found" ON)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(CompilerWarnings)
