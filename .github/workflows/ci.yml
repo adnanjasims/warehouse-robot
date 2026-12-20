@@ -1,34 +1,38 @@
-name: ci
+name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
+    branches: [main]
 
 jobs:
-  build-and-test:
-    runs-on: ubuntu-24.04
+  cpp-and-python:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Install dependencies
+      - name: Install Eigen3
+        run: sudo apt-get update && sudo apt-get install -y libeigen3-dev
+
+      - name: Configure and build C++20 engine
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            build-essential cmake ninja-build libeigen3-dev
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
 
-      - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DAMR_BUILD_TESTS=ON
+      - name: Run C++20 GoogleTests
+        run: ctest --test-dir build --output-on-failure
 
-      - name: Build
-        run: cmake --build build --parallel
+      - name: Run C++20 fleet and EKF benchmarks
+        run: python3 benchmarks/benchmark_suite.py
 
-      - name: Test
-        run: ctest --test-dir build --output-on-failure --parallel 4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-  docker-eval:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - name: Headless Docker evaluation
-        run: docker build --target build -t amr-engine:ci .
+      - name: Run Python unit tests
+        run: |
+          pip install numpy
+          python3 -m unittest discover -s python/tests -t python

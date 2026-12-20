@@ -15,6 +15,7 @@ add_executable(amr_unit_tests
   test_math.cpp
   test_occupancy_grid.cpp
   test_ekf.cpp
+  test_fleet_and_planning.cpp
 )
 
 target_link_libraries(amr_unit_tests
