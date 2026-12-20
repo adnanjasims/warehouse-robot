@@ -2,6 +2,9 @@ set(AMR_CORE_SOURCES
   core/math.cpp
   perception/occupancy_grid.cpp
   state_estimation/ekf.cpp
+  planning/global_planner.cpp
+  planning/local_planner.cpp
+  fleet/mission_dispatcher.cpp
 )
 
 add_library(amr_core ${AMR_CORE_SOURCES})
